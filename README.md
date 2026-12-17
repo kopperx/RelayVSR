@@ -18,11 +18,10 @@ RelayVSR performs collaborative streaming 4× video super-resolution with sparse
 Wan references and a compact conditional decoder. This repository contains
 inference code and the [project website source](docs/).
 
+https://github.com/user-attachments/assets/200a3806-00be-474b-8116-829cdaf9fb17
+
 <p align="center">
-  <a href="https://kopperx.github.io/RelayVSR/#watch-film"><img src="docs/assets/film-preview.webp" alt="RelayVSR project film showing 4× video super-resolution and comparisons" width="760"></a>
-</p>
-<p align="center">
-  <a href="https://kopperx.github.io/RelayVSR/#watch-film"><strong>▶ Watch the film with sound · 0:32</strong></a> &nbsp;·&nbsp; <a href="https://kopperx.github.io/RelayVSR/assets/RelayVSR-film.mp4">MP4</a> &nbsp;·&nbsp; <a href="https://kopperx.github.io/RelayVSR/#long-form">1,000-frame comparisons</a>
+  <a href="https://kopperx.github.io/RelayVSR/assets/RelayVSR-film.mp4">Download MP4 · 1080p</a> &nbsp;·&nbsp; <a href="https://kopperx.github.io/RelayVSR/#long-form">1,000-frame comparisons</a>
 </p>
 
 <details>
