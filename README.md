@@ -9,9 +9,9 @@
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 <p align="center">
-  <a href="https://kopperx.github.io/RelayVSR/"><img src="docs/assets/links/project.svg" height="34" alt="Project Page"></a>&nbsp;
-  <a href="https://arxiv.org/abs/2609.37850"><img src="docs/assets/links/arxiv.svg" height="34" alt="arXiv"></a>&nbsp;
-  <a href="https://huggingface.co/kopper/RelayVSR"><img src="docs/assets/links/huggingface.svg" height="34" alt="Hugging Face"></a>
+  🌐 <a href="https://kopperx.github.io/RelayVSR/">Project Page</a> &nbsp;·&nbsp;
+  📄 <a href="https://arxiv.org/abs/2609.37850">arXiv</a> &nbsp;·&nbsp;
+  🤗 <a href="https://huggingface.co/kopper/RelayVSR">Hugging Face</a>
 </p>
 
 RelayVSR performs collaborative streaming 4× video super-resolution with sparse
