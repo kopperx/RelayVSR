@@ -1,36 +1,159 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="RelayVSR: Large–Small Model Collaboration for Efficient Real-World Video Super-Resolution. Accepted at ICLR 2027. Paper, method, visual results, and code." name="description"/>
-<meta content="#ffffff" name="theme-color"/><meta content="RelayVSR: Large–Small Model Collaboration for Efficient Real-World Video Super-Resolution (ICLR 2027)" property="og:title"/><meta content="website" property="og:type"/>
-<title>RelayVSR: Large–Small Model Collaboration for Efficient Real-World Video Super-Resolution (ICLR 2027)</title>
-<link href="relayvsr-icon.svg" rel="icon" type="image/svg+xml"/><link href="styles.css" rel="stylesheet"/><script defer="" src="media.js"></script><script defer="" src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="description" content="RelayVSR uses sparse generative references for streaming 4× video super-resolution. Explore 1080p benchmarks, method comparisons and 1,000-frame sequences. ICLR 2027.">
+<meta property="og:title" content="RelayVSR · Streaming 4× Video Super-Resolution · ICLR 2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kopperx.github.io/RelayVSR/">
+<meta property="og:image" content="https://kopperx.github.io/RelayVSR/assets/scarlet.jpg">
+<title>RelayVSR — 4× Streaming Video Super-Resolution · ICLR 2027</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css"><script defer src="app.js"></script><script defer src="media.js"></script><script defer src="local.js"></script><link rel="stylesheet" href="stream.css"><script defer src="cinema.js"></script><script defer src="stream.js"></script>
 </head>
-<body class="academic">
-<a class="skip" href="#abstract">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img alt="" height="32" src="relayvsr-icon.svg" width="32"/>RelayVSR</a><nav aria-label="Main navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#long-form">Long videos</a><a href="#comparisons">Comparisons</a></nav></div></header>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="laurel" viewBox="0 0 21 32">
+<path d="M19 30C5 26 2 12 10 4" stroke-width="1.2" stroke-linecap="round"/>
+<path fill="currentColor" stroke="none" d="M8 7Q8 2 14 1Q13 5 8 7M6 12Q2 9 5 4Q8 7 6 12M6 16Q1 15 1 9Q5 11 6 16M8 21Q2 21 1 16Q6 17 8 21M11 26Q5 27 3 22Q8 22 11 26M17 30Q11 33 7 28Q13 27 17 30M6 13Q7 8 12 7Q11 11 6 13M6 18Q7 13 12 12Q11 16 6 18M9 23Q8 18 13 16Q13 20 9 23M13 27Q11 22 15 20Q16 24 13 27M18 30Q15 26 18 23Q20 27 18 30"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.28-5.24-1.27-5.24-5.68 0-1.26.46-2.29 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.92 10.92 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.22c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></symbol>
+</svg>
+<header id="header">
+<a class="logo" href="#overview"><img src="assets/mark.svg" width="40" height="34" alt="">RelayVSR</a>
+<nav id="nav"><a href="#overview">Overview</a><a href="#results">Results</a><a href="#comparisons">Compare</a><a href="#long-form">1,000 frames</a><a href="#method">Method</a><a href="#performance">Performance</a><a href="#paper">Paper</a></nav>
+<div class="navright"><a class="git" href="https://github.com/kopperx/RelayVSR" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg><use href="#out"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu"><i></i><i></i></button></div>
+</header>
 <main>
-<section class="paper-header shell" id="top">
-<h1 class="paper-title"><span>RelayVSR:</span> Large–Small Model Collaboration<br class="title-break"/> for Efficient Real-World Video Super-Resolution</h1>
-<div aria-label="Authors" class="paper-authors"><span>Xijun Wang</span><span>Xin Li</span><span>Zirui Lang</span><span>Suhang Yao</span><span>Haoran Li</span><span>Zhibo Chen</span></div>
-<p class="paper-affiliation">University of Science and Technology of China</p><p class="paper-venue"><strong>ICLR 2027</strong></p>
-<div class="resource-buttons"><a class="button primary" href="https://arxiv.org/abs/2609.37850" rel="noopener" target="_blank">arXiv</a><a class="button primary" href="https://github.com/kopperx/RelayVSR" rel="noopener" target="_blank">Code</a><a class="button primary" href="https://huggingface.co/kopper/RelayVSR" rel="noopener" target="_blank">Models</a></div>
-<p class="paper-tldr"><strong>TL;DR:</strong> Sparse generative keyframes guide a lightweight network for streaming video super-resolution.</p>
+<section id="overview" class="hero">
+<div class="cinema"><video id="film" muted autoplay loop playsinline poster="assets/scarlet.jpg" src="assets/scarlet.mp4"></video><div id="raw"><video id="original" muted loop playsinline preload="metadata" poster="assets/scarlet-low.jpg" src="assets/scarlet-low.mp4"></video></div></div>
+<div class="veil"></div>
+<div class="intro">
+<div class="eyebrow"><strong class="venue" aria-label="Accepted at ICLR 2027"><svg aria-hidden="true"><use href="#laurel"/></svg>ICLR 2027<svg aria-hidden="true"><use href="#laurel"/></svg></strong><span class="hair"></span><span>4× STREAMING VIDEO SUPER-RESOLUTION</span></div>
+<h1>RelayVSR</h1>
+<p class="lead">A large model restores sparse keyframes.<br>A small model brings that detail to every frame.</p>
+<div class="stats" aria-label="Performance at 1080p">
+<a href="#performance"><strong><b data-end="29.29">29.29</b> <small>FPS</small></strong><span>1080p throughput</span></a>
+<a href="#performance"><strong><b data-end="3.76">3.76</b><em>×</em></strong><span>vs. FlashVSR-Tiny</span></a>
+<a href="#performance"><strong><b data-end="0.327">0.327</b> <small>s</small></strong><span>First-frame model latency</span></a>
+</div>
+<div class="run"><div id="speedline" aria-hidden="true"></div><span>1× A100 80GB &nbsp; / &nbsp; Dual endpoints &nbsp; / &nbsp; 15-frame interval</span></div>
+<div class="actions"><button class="btn primary" id="watch"><svg><use href="#play"/></svg>Watch film <small>0:32</small></button>
+<a class="btn glass" href="#comparisons"><svg><use href="#split"/></svg>Compare methods</a>
+<a class="article-link" href="https://arxiv.org/abs/2609.37850" rel="noopener" target="_blank">Paper <svg><use href="#out"/></svg></a></div>
+</div>
+<button id="hold" aria-label="Hold to compare with the original input"><svg><use href="#split"/></svg><span>Hold for input</span></button>
+<div class="hero-foot"><div class="scene-meta"><button class="circle" id="hero-play" aria-label="Pause background video"><svg><use href="#pause"/></svg></button><div><div class="scene-line"><b id="counter">01</b><span class="scene-track"><i></i></span><span id="total">04</span></div><div id="scene-name">Scarlet macaws</div></div></div>
+<div class="thumbs" id="hero-picker" aria-label="Background videos"></div></div>
 </section>
-<figure class="paper-teaser shell"><a aria-label="Open introduction figure at full resolution" href="intro.pdf" target="_blank"><img alt="RelayVSR introduction figure: real-world and AIGC results, and sparse-reference streaming schedules" fetchpriority="high" height="637" src="intro.svg" width="1026"/></a><figcaption><strong>RelayVSR overview.</strong> Representative outputs and the streaming schedule. </figcaption></figure>
-<section class="paper-section abstract-section" id="abstract"><div class="shell prose"><h2>Abstract</h2><p>Large generative models can recover realistic detail in real-world video super-resolution (VSR), but processing an entire video with them is computationally expensive. In this work, we present RelayVSR, a streaming VSR framework built on the Sparse Generative Relay mechanism. A large generative model generates reference latents for sparse keyframes, while a lightweight VSR network uses these references and low-resolution video to super-resolve every frame. The lightweight VSR network, implemented as a Dual-Memory Video Transformer, reuses keyframe information across frames and updates recent video context, supporting first-keyframe conditioning and dual-endpoint conditioning with bounded lookahead. However, errors in shared keyframes can propagate and accumulate across output frames, making keyframe quality alone an insufficient optimization target. We address this collaboration gap with Video-Aware Reference Optimization (VARO), which uses reinforcement learning to update the large generative model with two reward levels: a system-level reward evaluates videos produced by the fixed lightweight VSR network, while a reference-level reward evaluates decoded keyframe quality. VARO improves final video quality over direct joint training, and its dual-level rewards outperform a system-level reward alone. At 1080p on a single NVIDIA A100 80GB, dual-endpoint RelayVSR with a 15-frame keyframe interval reaches 29.29 FPS, 13.82 GB peak GPU memory, and 0.327 s first-frame model latency, compared with 7.80 FPS, 24.447 GB, and 2.83 s for FlashVSR-Tiny. The code is available at https://github.com/kopperx/RelayVSR.</p></div></section>
-<section class="paper-section shell" id="method"><h2>Method</h2><p class="section-intro">Large-model references, lightweight video reconstruction, and video-aware optimization.</p><figure class="paper-figure"><a aria-label="Open method figure at full resolution" href="model.pdf" target="_blank"><img alt="RelayVSR method: reference generator training, Dual-Memory Video Transformer, and Video-Aware Reference Optimization" height="479" loading="lazy" src="model.svg" width="872"/></a><figcaption><strong>Framework and training.</strong> Reference generation, dual-memory reconstruction, and VARO. </figcaption></figure><div class="method-notes"><article><h3>Sparse Generative Relay</h3><p>Generate reusable references at sparse keyframes.</p></article><article><h3>Dual-Memory Video Transformer</h3><p>Combine keyframe details with recent video context.</p></article><article><h3>Video-Aware Reference Optimization</h3><p>Optimize references using video and keyframe rewards.</p></article></div></section>
-<section class="paper-section result-section" id="results"><div class="shell"><h2>Visual Results</h2>
-<p class="section-intro">Left: input. Right: RelayVSR output. Drag the divider to compare.</p>
-<div class="hero-frame"><div id="hero-player"></div><div class="hero-caption"><h3 id="hero-name"></h3><span aria-live="polite" id="hero-position"></span></div></div>
-<div class="result-picker"><div aria-label="Video categories" class="result-categories" role="group"><button aria-pressed="true" data-category="synthetic">Synthetic <span>3</span></button><button aria-pressed="false" data-category="real">Real-World <span>9</span></button><button aria-pressed="false" data-category="aigc">AIGC <span>2</span></button></div><div aria-label="Samples in selected category" class="sample-grid" id="hero-selector"></div></div></div></section>
+<section id="results" class="wrap section">
+<div class="kicker"><i></i>01 &nbsp; / &nbsp; VISUAL RESULTS</div>
+<div class="section-head"><h2>See the <em>difference.</em></h2><p>Drag the divider to compare the input with the 4× reconstruction. Pause to inspect a single frame.</p></div>
+<div class="viewer" id="viewer">
+<div class="stage" id="stage">
+<video muted playsinline loop preload="none" id="hi" poster="assets/scarlet.jpg"></video>
+<video muted playsinline loop preload="none" id="low" poster="assets/scarlet-low.jpg"></video>
+<span class="tag left">Input</span><span class="tag right"><i></i> RelayVSR 4×</span>
+<div class="handle"><span><svg viewBox="0 0 28 18"><path d="m10 4-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+<input type="range" id="splitter" min="0" max="100" value="46" aria-label="Input and RelayVSR split position">
+</div>
+<div id="gallery-status" hidden role="status"></div><div class="controls"><button id="toggle" aria-label="Pause comparison"><svg><use href="#pause"/></svg></button><span id="time">00:00</span><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Video position"><span id="dur">00:01</span><button aria-label="Toggle full screen" id="full"><svg><use href="#expand"/></svg></button></div>
+</div>
+<div class="scene-info"><b id="sample"></b><span id="size"></span></div>
+<div id="gallery-groups" class="categories" aria-label="Visual result categories"></div><div id="sample-picker" aria-label="Comparison videos"></div>
+</section>
+<section id="comparisons" class="wrap section">
+<div class="kicker"><i></i>02 &nbsp; / &nbsp; METHOD COMPARISONS</div>
+<div class="section-head"><h2>Frame for <em>frame.</em></h2><p>Compare the same frame at the same scale. Switch between a sliding divider and two complete views, or zoom in to inspect texture.</p></div>
+<article class="screening" id="real-synthetic" aria-label="Real-world and synthetic comparisons">
+<div class="screen-heading"><h3>Real-world &amp; synthetic</h3><div class="categories"><button data-group="real" aria-pressed="true">Real-world</button><button data-group="synthetic" aria-pressed="false">Synthetic</button></div></div>
+<div class="player-slot"></div></article>
+<article id="aigc" class="screening" aria-label="AIGC comparisons"><div class="screen-heading"><h3>AIGC</h3><span class="minor">AI-generated video</span></div><div class="player-slot"></div></article>
+</section>
+<section id="long-form" class="wrap section screening" aria-label="Long-form streaming comparisons">
+<div class="kicker"><i></i>03 &nbsp; / &nbsp; LONG-FORM STREAMING</div>
+<div class="section-head"><h2>1,000 frames.<br><em>One stream.</em></h2><p>Follow a continuous shot from the first frame to the last. Sparse keyframes anchor fine detail while the lightweight model updates its memory as the scene changes.</p></div>
+<div class="shots" aria-label="Long-form scenes"></div>
+<div class="player-slot"></div>
+</section>
+<template id="deck">
+<div class="trackbar">
+<label class="scenelabel">Scene<select class="scene"></select></label>
+<label>Compare with<select class="baseline"></select></label>
+<div class="layout-choice"><button data-mode="wipe" aria-pressed="true"><svg><use href="#split"/></svg>Wipe</button><button data-mode="pair" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h8v14H2zM14 5h8v14h-8z"/></svg>Side by side</button></div>
+</div>
+<div class="deck" tabindex="0">
+<div class="picture"><div class="panel result"><video muted playsinline preload="none" aria-label="RelayVSR video"></video></div><div class="panel reference"><video muted playsinline preload="none" aria-label="Reference video"></video></div>
+<span class="stamp ref-label">Input</span><span class="stamp output-label"><i></i>RelayVSR</span>
+<div class="handle"><span><svg viewBox="0 0 28 18"><path d="m10 4-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+<input class="divider" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+<div class="pending" role="status">Loading matched frames…</div></div>
+<div class="transport">
+<button class="running" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
+<button class="previous" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-14L8 12l10 7Z"/></svg></button><button class="next" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7Z"/></svg></button>
+<span class="readout"></span>
+<input class="position" aria-label="Video frame" type="range" min="0" max="999" step="1" value="0">
+<select aria-label="Playback speed" class="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<button class="magnify" aria-label="Change zoom" title="Zoom into both views"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg><span>1×</span></button>
+<button class="expand" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+</div></div>
+<div class="bookmarks" aria-label="Jump to frame"></div>
+<div class="credit"><span></span><a target="_blank" rel="noopener">Full-resolution output ↗</a></div>
+<div class="picks"></div>
+</template>
+<section id="method" class="section wrap">
+<div class="kicker"><i></i>04 &nbsp; / &nbsp; METHOD</div>
+<h2>Two models. <em>One stream.</em></h2>
+<figure class="architecture"><div class="arch-top"><div id="areas"><button aria-pressed="true">Full architecture</button><button>Training</button><button>Dual memory</button><button>VARO</button></div><button id="enlarge" aria-label="Enlarge architecture"><svg><use href="#expand"/></svg></button></div>
+<div class="arch-view"><img src="model.svg" alt="The two stages of reference generator training, the Dual-Memory Video Transformer and the dual-reward VARO training loop."></div>
+<figcaption id="explanation">The large model generates sparse references. The Dual-Memory Video Transformer uses them to reconstruct the video. VARO trains the generator using feedback from both the references and the output video.</figcaption></figure><div class="method-grid">
+<div class="diagram"><div class="diagram-label"><span>DUAL-ENDPOINT MODE</span><span>FRAME <b id="fnum">00</b> / 15</span></div>
+<div id="frames"></div>
+<div class="timeline"><div class="ticks"></div><input type="range" min="0" max="15" value="0" aria-label="Select frame in the 15-frame interval" id="frame"></div>
+<div class="legend"><span><i></i>Large-model reference</span><span><i></i>Lightweight reconstruction</span></div>
+<div class="live-frame"><img id="current" src="assets/frames/0.jpg" alt="Selected frame in the reconstruction sequence"><button class="circle" id="frame-play" aria-label="Pause frame sequence"><svg><use href="#pause"/></svg></button><span id="role">Reference + reconstruction</span></div></div>
+<div class="steps">
+<details open><summary><small>01</small>Sparse Generative Relay</summary><p>The large model generates references at frames 0 and 15. A compact model uses both endpoints to reconstruct the interval. With first-keyframe conditioning, it can start from a single reference.</p></details>
+<details><summary><small>02</small>Dual-Memory Video Transformer</summary><p>One memory keeps fine detail from the keyframes. The other tracks recent motion. The lightweight transformer draws on both as it reconstructs each frame from the low-resolution video.</p></details>
+<details><summary><small>03</small>Video-Aware Reference Optimization</summary><p>A flawed reference can affect many frames. VARO trains the large model with two rewards, one for the decoded keyframe and one for the final video produced by the frozen lightweight model.</p></details>
 
-<section class="paper-section long-section" id="long-form"><div class="shell"><h2>Long-Form Streaming Results</h2><p class="section-intro">Complete 1,000-frame sequences. Left: input. Right: RelayVSR output.</p><div aria-label="Long video sequences" class="long-selector" id="long-selector"></div><div id="long-player"></div></div></section><section class="paper-section shell embedded-comparisons" id="comparisons"><h2>Comparisons with Other Methods</h2><p class="section-intro">RelayVSR stays on the right. Select a sample and a method to compare.</p><div class="compare-controls"><label>Collection<select id="collection-select"></select></label><label>Scene<select id="scene-select"></select></label><label>Compare with<select id="method-select"></select></label></div><div id="comparison-viewer"></div><div class="compare-bottom"><p id="comparison-meta"></p><div><button class="button" id="previous-scene">← Previous</button><button class="button" id="next-scene">Next →</button></div></div><div aria-label="Scenes in this collection" class="scene-strip" id="scene-strip"></div><p class="comparison-note">Synchronized playback and matched viewing scales. Drag the divider to inspect corresponding regions.</p></section>
-<section class="paper-section shell" id="paper-results"><h2>Results from the Paper</h2><figure class="paper-figure"><a aria-label="Open qualitative comparison figure" href="compare.pdf" target="_blank"><img alt="Paper Figure 3: visual comparisons on real-world and AIGC videos" height="1582" loading="lazy" src="compare.svg" width="2245"/></a><figcaption><strong>Qualitative comparisons.</strong> Real-world and AIGC examples from Figure 3.</figcaption></figure><figure class="paper-figure secondary-figure"><a aria-label="Open temporal detail propagation figure" href="keyframe_compare2.pdf" target="_blank"><img alt="Paper Figure 6: matched license-plate crops across keyframes and intervening frames" height="856" loading="lazy" src="keyframe_compare2.svg" width="2520"/></a><figcaption><strong>Detail propagation.</strong> Keyframes and intervening frames from Figure 6.</figcaption></figure></section>
-</main>
-<footer class="site-footer shell"><p>RelayVSR · University of Science and Technology of China · 2026</p><a href="#top">Back to top ↑</a></footer>
-
-<noscript><p class="shell">Enable JavaScript to watch and compare videos. <a href="https://huggingface.co/anonyaa/RelayVSR/tree/main/web-demo-videos">Browse the video files.</a></p></noscript>
-</body></html>
+</div></div>
+</section>
+<section id="performance" class="section"><div class="wrap">
+<div class="kicker"><i></i>05 &nbsp; / &nbsp; PERFORMANCE</div>
+<div class="section-head"><h2>1080p at <em>29.29 FPS.</em></h2><p>One NVIDIA A100 80GB. Dual-endpoint conditioning with a 15-frame keyframe interval.</p></div>
+<div class="metrics">
+<article><div>Throughput <small>FPS ↑</small></div><strong>3.76×</strong><p>the throughput</p><div class="bar" style="--a:100%;--b:26.63%"><span>RelayVSR <b>29.29</b></span><i></i><span>FlashVSR-Tiny <b>7.80</b></span><i></i></div></article>
+<article><div>Peak GPU memory <small>GB ↓</small></div><strong>43.5%</strong><p>less GPU memory</p><div class="bar" style="--a:56.53%;--b:100%"><span>RelayVSR <b>13.82</b></span><i></i><span>FlashVSR-Tiny <b>24.447</b></span><i></i></div></article>
+<article><div>First-frame model latency <small>SEC ↓</small></div><strong>0.327<span> s</span></strong><p>to the first frame</p><div class="bar" style="--a:11.55%;--b:100%"><span>RelayVSR <b>0.327</b></span><i></i><span>FlashVSR-Tiny <b>2.83</b></span><i></i></div></article>
+</div>
+</div></section>
+<section class="section wrap" id="paper">
+<div class="kicker"><i></i>06 &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; <strong class="paper-venue">ICLR 2027</strong></div>
+<h2>RelayVSR: Large-Small Model Collaboration for Efficient Real-World Video Super-Resolution</h2>
+<p class="authors">Xijun Wang &nbsp; · &nbsp; Xin Li &nbsp; · &nbsp; Zirui Lang &nbsp; · &nbsp; Suhang Yao &nbsp; · &nbsp; Haoran Li &nbsp; · &nbsp; Zhibo Chen</p>
+<p class="school">University of Science and Technology of China</p>
+<div class="actions"><a class="btn primary" href="https://arxiv.org/abs/2609.37850" target="_blank" rel="noopener">Paper <svg><use href="#out"/></svg></a><a class="btn glass" href="https://github.com/kopperx/RelayVSR" target="_blank" rel="noopener">Code <svg><use href="#github"/></svg></a><a class="btn glass" href="https://huggingface.co/kopper/RelayVSR" target="_blank" rel="noopener">Model weights <svg><use href="#out"/></svg></a><button class="btn glass" id="cite">Copy BibTeX</button></div>
+<div class="research-extra">
+<details id="abstract"><summary>Abstract</summary><p>Large generative models can recover realistic detail in real-world video super-resolution (VSR), but processing an entire video with them is computationally expensive. In this work, we present RelayVSR, a streaming VSR framework built on the Sparse Generative Relay mechanism. A large generative model generates reference latents for sparse keyframes, while a lightweight VSR network uses these references and low-resolution video to super-resolve every frame. The lightweight VSR network, implemented as a Dual-Memory Video Transformer, reuses keyframe information across frames and updates recent video context, supporting first-keyframe conditioning and dual-endpoint conditioning with bounded lookahead. However, errors in shared keyframes can propagate and accumulate across output frames, making keyframe quality alone an insufficient optimization target. We address this collaboration gap with Video-Aware Reference Optimization (VARO), which uses reinforcement learning to update the large generative model with two reward levels: a system-level reward evaluates videos produced by the fixed lightweight VSR network, while a reference-level reward evaluates decoded keyframe quality. VARO improves final video quality over direct joint training, and its dual-level rewards outperform a system-level reward alone. At 1080p on a single NVIDIA A100 80GB, dual-endpoint RelayVSR with a 15-frame keyframe interval reaches 29.29 FPS, 13.82 GB peak GPU memory, and 0.327 s first-frame model latency, compared with 7.80 FPS, 24.447 GB, and 2.83 s for FlashVSR-Tiny.</p></details>
+<details id="paper-results"><summary>Results from the paper</summary><div class="paper-figures">
+<figure><img loading="lazy" src="intro.svg" alt="RelayVSR overview and streaming schedule"><figcaption>RelayVSR overview and keyframe schedule.</figcaption></figure>
+<figure><img loading="lazy" src="compare.svg" alt="Qualitative comparison on real-world and AI-generated videos"><figcaption>Figure 3 · Real-world and AI-generated video comparisons.</figcaption></figure>
+<figure><img loading="lazy" src="keyframe_compare2.svg" alt="License plate detail across keyframes and intermediate frames"><figcaption>Figure 6 · Detail propagation from keyframes to intermediate frames.</figcaption></figure>
+</div></details></div>
+<pre id="citation" hidden></pre>
+</section></main>
+<footer class="wrap"><a class="logo" href="#overview"><img src="assets/mark.svg" width="36" height="30" alt="">RelayVSR</a><a href="#overview">Back to top ↑</a></footer>
+<dialog id="theater" aria-label="RelayVSR project film"><div><strong>RelayVSR &nbsp; / &nbsp; ICLR 2027</strong><a href="assets/RelayVSR-film.mp4" download>Download MP4 ↓</a><button aria-label="Close film" id="closefilm">×</button></div><video id="reel" playsinline controls preload="none" poster="assets/film-cover.jpg" src="assets/RelayVSR-film.mp4"></video><button hidden id="start-film">▶ &nbsp;Play with sound</button></dialog>
+<dialog id="bigfigure" aria-label="Architecture figure"><div><strong>RelayVSR &nbsp; / &nbsp; Architecture</strong><button aria-label="Close figure" id="closefigure">×</button></div><div class="largeimg"><img src="model.svg" alt="Full RelayVSR architecture"></div></dialog></body></html>

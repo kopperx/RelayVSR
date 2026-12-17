@@ -9,16 +9,28 @@
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 <p align="center">
-  <a href="https://kopperx.github.io/RelayVSR/">Project Page</a> ·
-  <a href="https://arxiv.org/abs/2609.37850">Paper</a> ·
-  <a href="https://huggingface.co/kopper/RelayVSR">Model Weights</a>
+  <a href="https://kopperx.github.io/RelayVSR/"><img src="docs/assets/links/project.svg" height="34" alt="Project Page"></a>&nbsp;
+  <a href="https://arxiv.org/abs/2609.37850"><img src="docs/assets/links/arxiv.svg" height="34" alt="arXiv"></a>&nbsp;
+  <a href="https://huggingface.co/kopper/RelayVSR"><img src="docs/assets/links/huggingface.svg" height="34" alt="Hugging Face"></a>
 </p>
 
 RelayVSR performs collaborative streaming 4× video super-resolution with sparse
 Wan references and a compact conditional decoder. This repository contains
 inference code and the [project website source](docs/).
 
+<p align="center">
+  <a href="https://kopperx.github.io/RelayVSR/#watch-film"><img src="docs/assets/film-preview.webp" alt="RelayVSR project film showing 4× video super-resolution and comparisons" width="760"></a>
+</p>
+<p align="center">
+  <a href="https://kopperx.github.io/RelayVSR/#watch-film"><strong>▶ Watch the film with sound · 0:32</strong></a> &nbsp;·&nbsp; <a href="https://kopperx.github.io/RelayVSR/assets/RelayVSR-film.mp4">MP4</a> &nbsp;·&nbsp; <a href="https://kopperx.github.io/RelayVSR/#long-form">1,000-frame comparisons</a>
+</p>
+
+<details>
+<summary>Method overview from the paper</summary>
+
 ![RelayVSR overview from the paper](assets/intro-figure.png)
+
+</details>
 
 ## Demo
 

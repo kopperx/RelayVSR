@@ -1,0 +1,1 @@
+window.LOCAL_FILES=["1-flashvsr-tiny.mp4","12-flashvsr-tiny.mp4","9-flashvsr-tiny.mp4","long/14-input.mp4","long/14-relayvsr.mp4","long/15-flashvsr-tiny.mp4","long/15-input.mp4","long/15-relayvsr.mp4","long/16-input.mp4","long/16-relayvsr.mp4"];
