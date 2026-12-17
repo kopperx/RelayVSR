@@ -6,6 +6,8 @@
   Xijun Wang · Xin Li · Zirui Lang · Suhang Yao · Haoran Li · Zhibo Chen
 </p>
 
+<p align="center"><strong>Accepted at ICLR 2027</strong></p>
+
 <p align="center">
   <a href="https://kopperx.github.io/RelayVSR/">Project Page</a> ·
   <a href="https://arxiv.org/abs/2609.37850">Paper</a> ·
